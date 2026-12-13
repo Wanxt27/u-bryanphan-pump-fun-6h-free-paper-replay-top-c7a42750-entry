@@ -21,12 +21,12 @@ const SOL = 1_000_000_000n;
 // --- entry filters -------------------------------------------------------
 const MIN_REAL_SOL = 50; // real reserve depth, in SOL
 const MOMENTUM_LONG_SLOTS = 300; // trailing window for the main signal
-const MOMENTUM_LONG_MIN = 1.55; // price now vs price that many slots ago
+const MOMENTUM_LONG_MIN = 1.35; // price now vs price that many slots ago
 const MOMENTUM_SHORT_SLOTS = 120;
-const MOMENTUM_SHORT_MIN = 1.28; // sharper, shorter push on deeper coins
-const SHORT_MIN_REAL_SOL = 70;
-const MIN_BUY_SHARE = 0.55; // share of window flow that is buys
-const MIN_BUYERS = 20; // distinct buyers inside the window
+const MOMENTUM_SHORT_MIN = 1.18; // sharper, shorter push on deeper coins
+const SHORT_MIN_REAL_SOL = 50;
+const MIN_BUY_SHARE = 0.52; // share of window flow that is buys
+const MIN_BUYERS = 12; // distinct buyers inside the window
 const WINDOW_SLOTS = 300; // flow window kept per mint
 
 // --- sizing --------------------------------------------------------------
@@ -36,8 +36,8 @@ const MIN_TICKET_LAMPORTS = 50_000_000n; // 0.05 SOL, well over round-trip min
 const CASH_FRACTION = 0.3; // never commit more than this share of free cash
 
 // --- exits ---------------------------------------------------------------
-const TAKE_PROFIT = 0.3; // +30% over cost
-const STOP_LOSS = -0.18; // -18% under cost
+const TAKE_PROFIT = 0.25; // +25% over cost: bank the push before it fades
+const STOP_LOSS = -0.12; // -12% under cost: cut fast, fees already bite
 const TRAIL_ARM = 0.25; // trailing stop arms once up this much
 const TRAIL_GIVEBACK = 0.15; // sell after giving back this share of peak value
 const MAX_HOLD_SLOTS = 1000; // time stop, roughly 400 seconds of slots
